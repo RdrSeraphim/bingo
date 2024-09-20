@@ -1,4 +1,4 @@
-module git.sr.ht/~seraphimrp/bingo
+module git.hl.srp.life/srp/bingo
 
 go 1.23.1
 

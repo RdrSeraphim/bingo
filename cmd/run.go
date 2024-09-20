@@ -22,7 +22,7 @@ import (
 	"log"
 	"time"
 
-	"git.sr.ht/~seraphimrp/bingo/routes"
+	"git.hl.srp.life/srp/bingo/routes"
 	"github.com/briandowns/spinner"
 	"github.com/dgraph-io/badger/v4"
 	"github.com/gofiber/fiber/v2"

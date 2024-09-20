@@ -1,5 +1,6 @@
 # bingo
 A lightweight {paste,file}bin alternative written in Golang.
+![test status](https://git.hl.srp.life/srp/bingo/actions/workflows/test.yaml/badge.svg) ![build status](https://git.hl.srp.life/srp/bingo/actions/workflows/build.yaml/badge.svg)
 
 Overall goal is to create a service that works well as a single-user self-hosted instance, which can trivially upload files/text.
 

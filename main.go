@@ -16,7 +16,7 @@
 
 package main
 
-import "git.sr.ht/~seraphimrp/bingo/cmd"
+import "git.hl.srp.life/srp/bingo/cmd"
 
 func main() {
 	cmd.Execute()
