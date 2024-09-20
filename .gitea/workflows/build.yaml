@@ -26,4 +26,4 @@ jobs:
             linux/arm64
           push: true
           tags: |
-            ${{ gitea.repository }}:dev
+            git.hl.srp.life/${{ gitea.repository }}:dev
