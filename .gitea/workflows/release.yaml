@@ -9,8 +9,6 @@ jobs:
   docker-release-tag:
     runs-on: ubuntu-latest
     steps:
-      - name: docker qemu setup
-        uses: docker/setup-qemu-action@v3
       - name: docker buildx setup
         uses: docker/setup-buildx-action@v3
       - name: login to container registry
@@ -28,7 +26,6 @@ jobs:
           file: ./Dockerfile
           platforms: |
             linux/amd64
-            linux/arm64
           push: true
           tags: |
             git.hl.srp.life/${{ gitea.repository }}:${{ gitea.ref_name }}
