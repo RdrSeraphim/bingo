@@ -64,7 +64,7 @@ jobs:
           go-version: '1.23.1'
           cache-dependency-path: go.sum
       - name: gotta build 'em all
-        uses: https://git.hl.srp.life/srp/go-cross-build@v5
+        uses: https://git.hl.srp.life/srp/go-cross-build@v6
         with:
             platforms: 'linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, freebsd/amd64, netbsd/amd64, openbsd/amd64, windows/amd64'
             name: bingo
