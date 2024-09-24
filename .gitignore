@@ -24,3 +24,4 @@ go.work
 
 # db directory
 .bingodb
+.DS_Store

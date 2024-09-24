@@ -13,3 +13,8 @@ Overall goal is to create a service that works well as a single-user self-hosted
 - [ ] API key authentication / loose user management
 - [ ] CLI upload / management functionality
 - [ ] Edit/revise/replace content at ID
+
+## Screenshots
+| without syntax highlighting | with syntax highlighting |
+| - | - |
+|![](screenshot.jpeg) |![](screenshot-syntax.jpeg)|
