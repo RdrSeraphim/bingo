@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>bingo admin login</title>
+    <style>
+        body { font-family: monospace; padding: 2rem; background: #1e1e1e; color: #fff; }
+        input { font-family: monospace; padding: 0.5rem; margin-bottom: 1rem; }
+        button { font-family: monospace; padding: 0.5rem 1rem; cursor: pointer; }
+        .error { color: #ff5555; }
+    </style>
+</head>
+<body>
+    <h2>admin login</h2>
+    {{if .Error}}
+    <p class="error">{{.Error}}</p>
+    {{end}}
+    <form method="POST" action="/admin/login">
+        <label for="token">Master Token:</label><br>
+        <input type="password" name="token" id="token" required autofocus><br>
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
