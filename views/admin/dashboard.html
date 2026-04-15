@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>bingo admin dashboard</title>
+    <style>
+        body { font-family: monospace; padding: 2rem; background: #1e1e1e; color: #fff; }
+        a { color: #8be9fd; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #444; padding: 0.5rem; text-align: left; }
+        .danger { color: #ff5555; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+    <div style="float: right;">
+        <form method="POST" action="/admin/logout"><button type="submit">Logout</button></form>
+    </div>
+    <h2>admin dashboard</h2>
+
+    <h3>Create User</h3>
+    <form method="POST" action="/admin/users">
+        <input type="text" name="username" placeholder="username" required>
+        <button type="submit">Create</button>
+    </form>
+
+    <h3>Users</h3>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Actions</th>
+        </tr>
+        {{range .Users}}
+        <tr>
+            <td><a href="/admin/users/{{.}}">{{.}}</a></td>
+            <td>
+                <form method="POST" action="/admin/users/{{.}}/delete" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{end}}
+    </table>
+</body>
+</html>

@@ -17,10 +17,14 @@
 package cmd
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 )
+
+var cfgFile string
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
@@ -41,13 +45,28 @@ func Execute() {
 }
 
 func init() {
-	// Here you will define your flags and configuration settings.
-	// Cobra supports persistent flags, which, if defined here,
-	// will be global for your application.
+	cobra.OnInitialize(initConfig)
 
-	// rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.bingo.yaml)")
+	rootCmd.PersistentFlags().StringVarP(&cfgFile, "config", "C", "", "config file (default is $XDG_CONFIG_DIR/bingo/bingo.conf or /usr/local/share/bingo/bingo.conf)")
+}
 
-	// Cobra also supports local flags, which will only run
-	// when this action is called directly.
-	// rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
+func initConfig() {
+	if cfgFile != "" {
+		viper.SetConfigFile(cfgFile)
+	} else {
+		configDir, err := os.UserConfigDir()
+		if err == nil {
+			viper.AddConfigPath(configDir + "/bingo")
+		}
+		viper.AddConfigPath("/usr/local/share/bingo")
+		viper.SetConfigName("bingo")
+		viper.SetConfigType("yaml") // or yaml, toml, etc.
+	}
+
+	viper.SetDefault("listen_address", "0.0.0.0:3005")
+	viper.SetDefault("master_token", "")
+
+	if err := viper.ReadInConfig(); err == nil {
+		fmt.Println("Using config file:", viper.ConfigFileUsed())
+	}
 }

@@ -29,15 +29,17 @@ import (
 	"github.com/gofiber/template/html/v2"
 	"github.com/mingrammer/cfmt"
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 )
 
 var (
-	ListenAddress string
 	DisplayURL    string
 )
 
 func init() {
-	runCmd.Flags().StringVarP(&ListenAddress, "listen", "l", "0.0.0.0:3005", "address:port to listen from")
+	runCmd.Flags().StringP("listen", "l", "0.0.0.0:3005", "address:port to listen from")
+	viper.BindPFlag("listen_address", runCmd.Flags().Lookup("listen"))
+
 	rootCmd.AddCommand(runCmd)
 }
 
@@ -76,7 +78,8 @@ var runCmd = &cobra.Command{
 		routes.SetupRoutes(app, db)
 		s.Stop()
 
-		cfmt.Successf("🚀 [info] We have liftoff, bingo running at %s\n", ListenAddress)
-		app.Listen(ListenAddress)
+		listenAddress := viper.GetString("listen_address")
+		cfmt.Successf("🚀 [info] We have liftoff, bingo running at %s\n", listenAddress)
+		app.Listen(listenAddress)
 	},
 }
